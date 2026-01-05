@@ -30,7 +30,7 @@ func UpdateQuality(items []*Item) {
 						items[i].Quality = items[i].Quality - 1
 					}
 				} else {
-					items[i].Quality = items[i].Quality - items[i].Quality
+					items[i].Quality = 0
 				}
 			} else {
 				if items[i].Quality < 50 {
