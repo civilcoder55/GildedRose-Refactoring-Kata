@@ -54,9 +54,7 @@ func UpdateQuality(items []*Item) {
 }
 
 func notAgedOrBackstage(item *Item) {
-	if item.Quality > 0 {
-		if item.Name != "Sulfuras, Hand of Ragnaros" {
-			item.Quality = item.Quality - 1
-		}
+	if item.Quality > 0 && item.Name != "Sulfuras, Hand of Ragnaros" {
+		item.Quality = item.Quality - 1
 	}
 }
