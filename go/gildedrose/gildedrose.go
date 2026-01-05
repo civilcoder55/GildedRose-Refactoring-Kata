@@ -14,15 +14,11 @@ func UpdateQuality(items []*Item) {
 			if items[i].Quality < 50 {
 				items[i].Quality = items[i].Quality + 1
 				if items[i].Name == "Backstage passes to a TAFKAL80ETC concert" {
-					if items[i].SellIn < 11 {
-						if items[i].Quality < 50 {
-							items[i].Quality = items[i].Quality + 1
-						}
+					if items[i].SellIn < 11 && items[i].Quality < 50 {
+						items[i].Quality = items[i].Quality + 1
 					}
-					if items[i].SellIn < 6 {
-						if items[i].Quality < 50 {
-							items[i].Quality = items[i].Quality + 1
-						}
+					if items[i].SellIn < 6 && items[i].Quality < 50 {
+						items[i].Quality = items[i].Quality + 1
 					}
 				}
 			}
