@@ -21,7 +21,7 @@ func UpdateQuality(items []*Item) {
 		}
 
 		if items[i].SellIn < 0 {
-			handleNegativeSellIn(items[i])
+			handleQualityForNegativeSellIn(items[i])
 		}
 	}
 }
@@ -40,7 +40,7 @@ func handleQuality(item *Item) {
 	}
 }
 
-func handleNegativeSellIn(item *Item) {
+func handleQualityForNegativeSellIn(item *Item) {
 	if item.Name == AgedBrie && item.Quality < 50 {
 		item.Quality = item.Quality + 1
 		return
