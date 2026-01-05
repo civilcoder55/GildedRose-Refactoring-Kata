@@ -16,7 +16,9 @@ func UpdateQuality(items []*Item) {
 				}
 			}
 		} else {
-			notAgedOrBackstage(items[i])
+			if items[i].Quality > 0 && items[i].Name != "Sulfuras, Hand of Ragnaros" {
+				items[i].Quality = items[i].Quality - 1
+			}
 		}
 
 		if items[i].Name != "Sulfuras, Hand of Ragnaros" {
@@ -28,12 +30,6 @@ func UpdateQuality(items []*Item) {
 		}
 	}
 
-}
-
-func notAgedOrBackstage(item *Item) {
-	if item.Quality > 0 && item.Name != "Sulfuras, Hand of Ragnaros" {
-		item.Quality = item.Quality - 1
-	}
 }
 
 func negativeSellIn(item *Item) {
