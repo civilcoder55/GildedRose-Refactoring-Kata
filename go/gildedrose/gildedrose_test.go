@@ -18,6 +18,7 @@ func Test_Foo(t *testing.T) {
 		{"Backstage passes to a TAFKAL80ETC concert", 15, 20},
 		{"Backstage passes to a TAFKAL80ETC concert", 10, 49},
 		{"Backstage passes to a TAFKAL80ETC concert", 5, 49},
+		{"Backstage passes to a TAFKAL80ETC concert", 5, 40},
 		{"Conjured Mana Cake", 3, 6}, // <-- :O
 
 		// some characterization
@@ -35,6 +36,7 @@ func Test_Foo(t *testing.T) {
 		{"Backstage passes to a TAFKAL80ETC concert", 14, 21},
 		{"Backstage passes to a TAFKAL80ETC concert", 9, 50},
 		{"Backstage passes to a TAFKAL80ETC concert", 4, 50},
+		{"Backstage passes to a TAFKAL80ETC concert", 4, 42},
 		{"Conjured Mana Cake", 2, 5},
 		{"Dummy", 6, 14},
 		{"Omar", 2, 0},
