@@ -20,12 +20,10 @@ func UpdateQuality(items []*Item) {
 }
 
 func handleQuality(item *Item) {
-	if item.Name == "Aged Brie" || item.Name == "Backstage passes to a TAFKAL80ETC concert" {
-		if item.Quality < 50 {
+	if (item.Name == "Aged Brie" || item.Name == "Backstage passes to a TAFKAL80ETC concert") && item.Quality < 50 {
+		item.Quality = item.Quality + 1
+		if item.Name == "Backstage passes to a TAFKAL80ETC concert" && item.Quality < 50 && item.SellIn < 11 {
 			item.Quality = item.Quality + 1
-			if item.Name == "Backstage passes to a TAFKAL80ETC concert" && item.Quality < 50 && item.SellIn < 11 {
-				item.Quality = item.Quality + 1
-			}
 		}
 		return
 	}
