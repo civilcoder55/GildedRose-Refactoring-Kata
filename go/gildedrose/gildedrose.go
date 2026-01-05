@@ -5,11 +5,17 @@ type Item struct {
 	SellIn, Quality int
 }
 
+const (
+	SulfurasHandOfRagnaros = "Sulfuras, Hand of Ragnaros"
+	AgedBrie               = "Aged Brie"
+	BackstagePasses        = "Backstage passes to a TAFKAL80ETC concert"
+)
+
 func UpdateQuality(items []*Item) {
 	for i := 0; i < len(items); i++ {
 		handleQuality(items[i])
 
-		if items[i].Name != "Sulfuras, Hand of Ragnaros" {
+		if items[i].Name != SulfurasHandOfRagnaros {
 			items[i].SellIn = items[i].SellIn - 1
 		}
 
@@ -20,31 +26,31 @@ func UpdateQuality(items []*Item) {
 }
 
 func handleQuality(item *Item) {
-	if (item.Name == "Aged Brie" || item.Name == "Backstage passes to a TAFKAL80ETC concert") && item.Quality < 50 {
+	if (item.Name == AgedBrie || item.Name == BackstagePasses) && item.Quality < 50 {
 		item.Quality = item.Quality + 1
-		if item.Name == "Backstage passes to a TAFKAL80ETC concert" && item.Quality < 50 && item.SellIn < 11 {
+		if item.Name == BackstagePasses && item.Quality < 50 && item.SellIn < 11 {
 			item.Quality = item.Quality + 1
 		}
 		return
 	}
 
-	if item.Name != "Sulfuras, Hand of Ragnaros" && item.Quality > 0 {
+	if item.Name != SulfurasHandOfRagnaros && item.Quality > 0 {
 		item.Quality = item.Quality - 1
 	}
 }
 
 func negativeSellIn(item *Item) {
-	if item.Name == "Aged Brie" && item.Quality < 50 {
+	if item.Name == AgedBrie && item.Quality < 50 {
 		item.Quality = item.Quality + 1
 		return
 	}
 
-	if item.Name == "Backstage passes to a TAFKAL80ETC concert" {
+	if item.Name == BackstagePasses {
 		item.Quality = 0
 		return
 	}
 
-	if item.Name != "Sulfuras, Hand of Ragnaros" && item.Quality > 0 {
+	if item.Name != SulfurasHandOfRagnaros && item.Quality > 0 {
 		item.Quality = item.Quality - 1
 	}
 }
