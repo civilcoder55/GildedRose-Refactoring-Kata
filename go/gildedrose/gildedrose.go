@@ -24,16 +24,21 @@ func UpdateQuality(items []*Item) {
 }
 
 func handleQuality(item *Item) {
-	if (item.Name == AgedBrie || item.Name == BackstagePasses) && item.Quality < 50 {
-		item.Quality++
-		if item.Name == BackstagePasses && item.Quality < 50 && item.SellIn < 11 {
-			item.Quality++
+	if item.Name == BackstagePasses {
+		incrementQualityIfLessThan50(item)
+		if item.SellIn < 11 {
+			incrementQualityIfLessThan50(item)
 		}
 		return
 	}
 
-	if item.Name != SulfurasHandOfRagnaros && item.Quality > 0 {
-		item.Quality--
+	if item.Name == AgedBrie {
+		incrementQualityIfLessThan50(item)
+		return
+	}
+
+	if item.Name != SulfurasHandOfRagnaros {
+		decrementQuality(item)
 	}
 }
 
@@ -50,8 +55,8 @@ func handleQualityForNegativeSellIn(item *Item) {
 		return
 	}
 
-	if item.Name == AgedBrie && item.Quality < 50 {
-		item.Quality++
+	if item.Name == AgedBrie {
+		incrementQualityIfLessThan50(item)
 		return
 	}
 
@@ -60,7 +65,19 @@ func handleQualityForNegativeSellIn(item *Item) {
 		return
 	}
 
-	if item.Name != SulfurasHandOfRagnaros && item.Quality > 0 {
+	if item.Name != SulfurasHandOfRagnaros {
+		decrementQuality(item)
+	}
+}
+
+func incrementQualityIfLessThan50(item *Item) {
+	if item.Quality < 50 {
+		item.Quality++
+	}
+}
+
+func decrementQuality(item *Item) {
+	if item.Quality > 0 {
 		item.Quality--
 	}
 }
