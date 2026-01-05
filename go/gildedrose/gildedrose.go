@@ -37,17 +37,17 @@ func notAgedOrBackstage(item *Item) {
 }
 
 func negativeSellIn(item *Item) {
-	if item.Name != "Aged Brie" {
+	if item.Name == "Aged Brie" {
+		if item.Quality < 50 {
+			item.Quality = item.Quality + 1
+		}
+	} else {
 		if item.Name != "Backstage passes to a TAFKAL80ETC concert" {
 			if item.Name != "Sulfuras, Hand of Ragnaros" && item.Quality > 0 {
 				item.Quality = item.Quality - 1
 			}
 		} else {
 			item.Quality = 0
-		}
-	} else {
-		if item.Quality < 50 {
-			item.Quality = item.Quality + 1
 		}
 	}
 }
