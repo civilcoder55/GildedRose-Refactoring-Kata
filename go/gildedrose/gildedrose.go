@@ -6,6 +6,18 @@ type Item struct {
 	Quality int
 }
 
+func (item *Item) incrementQualityIfLessThan50() {
+	if item.Quality < 50 {
+		item.Quality++
+	}
+}
+
+func (item *Item) safeDecrementQuality() { // will not hit below 0
+	if item.Quality > 0 {
+		item.Quality--
+	}
+}
+
 const (
 	SulfurasHandOfRagnaros = "Sulfuras, Hand of Ragnaros"
 	AgedBrie               = "Aged Brie"
@@ -25,20 +37,20 @@ func UpdateQuality(items []*Item) {
 
 func handleQuality(item *Item) {
 	if item.Name == BackstagePasses {
-		incrementQualityIfLessThan50(item)
+		item.incrementQualityIfLessThan50()
 		if item.SellIn < 11 {
-			incrementQualityIfLessThan50(item)
+			item.incrementQualityIfLessThan50()
 		}
 		return
 	}
 
 	if item.Name == AgedBrie {
-		incrementQualityIfLessThan50(item)
+		item.incrementQualityIfLessThan50()
 		return
 	}
 
 	if item.Name != SulfurasHandOfRagnaros {
-		decrementQuality(item)
+		item.safeDecrementQuality()
 	}
 }
 
@@ -56,7 +68,7 @@ func handleQualityForNegativeSellIn(item *Item) {
 	}
 
 	if item.Name == AgedBrie {
-		incrementQualityIfLessThan50(item)
+		item.incrementQualityIfLessThan50()
 		return
 	}
 
@@ -66,18 +78,6 @@ func handleQualityForNegativeSellIn(item *Item) {
 	}
 
 	if item.Name != SulfurasHandOfRagnaros {
-		decrementQuality(item)
-	}
-}
-
-func incrementQualityIfLessThan50(item *Item) {
-	if item.Quality < 50 {
-		item.Quality++
-	}
-}
-
-func decrementQuality(item *Item) {
-	if item.Quality > 0 {
-		item.Quality--
+		item.safeDecrementQuality()
 	}
 }
