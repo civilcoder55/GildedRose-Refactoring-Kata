@@ -24,19 +24,7 @@ func UpdateQuality(items []*Item) {
 		}
 
 		if items[i].SellIn < 0 {
-			if items[i].Name != "Aged Brie" {
-				if items[i].Name != "Backstage passes to a TAFKAL80ETC concert" {
-					if items[i].Name != "Sulfuras, Hand of Ragnaros" && items[i].Quality > 0 {
-						items[i].Quality = items[i].Quality - 1
-					}
-				} else {
-					items[i].Quality = 0
-				}
-			} else {
-				if items[i].Quality < 50 {
-					items[i].Quality = items[i].Quality + 1
-				}
-			}
+			negativeSellIn(items[i])
 		}
 	}
 
@@ -45,5 +33,21 @@ func UpdateQuality(items []*Item) {
 func notAgedOrBackstage(item *Item) {
 	if item.Quality > 0 && item.Name != "Sulfuras, Hand of Ragnaros" {
 		item.Quality = item.Quality - 1
+	}
+}
+
+func negativeSellIn(item *Item) {
+	if item.Name != "Aged Brie" {
+		if item.Name != "Backstage passes to a TAFKAL80ETC concert" {
+			if item.Name != "Sulfuras, Hand of Ragnaros" && item.Quality > 0 {
+				item.Quality = item.Quality - 1
+			}
+		} else {
+			item.Quality = 0
+		}
+	} else {
+		if item.Quality < 50 {
+			item.Quality = item.Quality + 1
+		}
 	}
 }
