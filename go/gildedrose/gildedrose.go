@@ -1,8 +1,9 @@
 package gildedrose
 
 type Item struct {
-	Name            string
-	SellIn, Quality int
+	Name    string
+	SellIn  int
+	Quality int
 }
 
 const (
@@ -20,7 +21,7 @@ func UpdateQuality(items []*Item) {
 		}
 
 		if items[i].SellIn < 0 {
-			negativeSellIn(items[i])
+			handleNegativeSellIn(items[i])
 		}
 	}
 }
@@ -39,7 +40,7 @@ func handleQuality(item *Item) {
 	}
 }
 
-func negativeSellIn(item *Item) {
+func handleNegativeSellIn(item *Item) {
 	if item.Name == AgedBrie && item.Quality < 50 {
 		item.Quality = item.Quality + 1
 		return
