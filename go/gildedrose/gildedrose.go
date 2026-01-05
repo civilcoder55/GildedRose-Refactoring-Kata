@@ -9,11 +9,7 @@ func UpdateQuality(items []*Item) {
 	for i := 0; i < len(items); i++ {
 
 		if items[i].Name != "Aged Brie" && items[i].Name != "Backstage passes to a TAFKAL80ETC concert" {
-			if items[i].Quality > 0 {
-				if items[i].Name != "Sulfuras, Hand of Ragnaros" {
-					items[i].Quality = items[i].Quality - 1
-				}
-			}
+			notAgedOrBackstage(items[i])
 		} else {
 			if items[i].Quality < 50 {
 				items[i].Quality = items[i].Quality + 1
@@ -55,4 +51,12 @@ func UpdateQuality(items []*Item) {
 		}
 	}
 
+}
+
+func notAgedOrBackstage(item *Item) {
+	if item.Quality > 0 {
+		if item.Name != "Sulfuras, Hand of Ragnaros" {
+			item.Quality = item.Quality - 1
+		}
+	}
 }
