@@ -44,9 +44,11 @@ func negativeSellIn(item *Item) {
 
 	if item.Name == "Backstage passes to a TAFKAL80ETC concert" {
 		item.Quality = 0
-	} else {
-		if item.Name != "Sulfuras, Hand of Ragnaros" && item.Quality > 0 {
-			item.Quality = item.Quality - 1
-		}
+		return
 	}
+
+	if item.Name != "Sulfuras, Hand of Ragnaros" && item.Quality > 0 {
+		item.Quality = item.Quality - 1
+	}
+
 }
