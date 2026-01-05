@@ -28,6 +28,7 @@ func Test_Foo(t *testing.T) {
 		// mutation tests
 		{"Backstage passes to a TAFKAL80ETC concert", 5, 40},
 		{"not aged, not backstage, not Sulfuras", -1, 10},
+		{"Backstage passes to a TAFKAL80ETC concert", -1, 0},
 	}
 	expected := []*gildedrose.Item{
 		{"fixme", -1, 0},
@@ -45,6 +46,7 @@ func Test_Foo(t *testing.T) {
 		{"Omar", 2, 0},
 		{"Backstage passes to a TAFKAL80ETC concert", 4, 42},
 		{"not aged, not backstage, not Sulfuras", -2, 8},
+		{"Backstage passes to a TAFKAL80ETC concert", -2, 0},
 	}
 
 	gildedrose.UpdateQuality(items)
