@@ -8,15 +8,15 @@ type Item struct {
 func UpdateQuality(items []*Item) {
 	for i := 0; i < len(items); i++ {
 
-		if items[i].Name != "Aged Brie" && items[i].Name != "Backstage passes to a TAFKAL80ETC concert" {
-			notAgedOrBackstage(items[i])
-		} else {
+		if items[i].Name == "Aged Brie" || items[i].Name == "Backstage passes to a TAFKAL80ETC concert" {
 			if items[i].Quality < 50 {
 				items[i].Quality = items[i].Quality + 1
 				if items[i].Name == "Backstage passes to a TAFKAL80ETC concert" && items[i].Quality < 50 && items[i].SellIn < 11 {
 					items[i].Quality = items[i].Quality + 1
 				}
 			}
+		} else {
+			notAgedOrBackstage(items[i])
 		}
 
 		if items[i].Name != "Sulfuras, Hand of Ragnaros" {
@@ -50,5 +50,4 @@ func negativeSellIn(item *Item) {
 	if item.Name != "Sulfuras, Hand of Ragnaros" && item.Quality > 0 {
 		item.Quality = item.Quality - 1
 	}
-
 }
