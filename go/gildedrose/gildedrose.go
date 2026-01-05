@@ -16,13 +16,15 @@ func UpdateQuality(items []*Item) {
 	for i := 0; i < len(items); i++ {
 		handleQuality(items[i])
 
-		if items[i].Name != SulfurasHandOfRagnaros {
-			items[i].SellIn = items[i].SellIn - 1
-		}
+		decreaseSellIn(items[i])
 
-		if items[i].SellIn < 0 {
-			handleQualityForNegativeSellIn(items[i])
-		}
+		handleQualityForNegativeSellIn(items[i])
+	}
+}
+
+func decreaseSellIn(item *Item) {
+	if item.Name != SulfurasHandOfRagnaros {
+		item.SellIn = item.SellIn - 1
 	}
 }
 
@@ -41,6 +43,10 @@ func handleQuality(item *Item) {
 }
 
 func handleQualityForNegativeSellIn(item *Item) {
+	if item.SellIn >= 0 {
+		return
+	}
+
 	if item.Name == AgedBrie && item.Quality < 50 {
 		item.Quality = item.Quality + 1
 		return
