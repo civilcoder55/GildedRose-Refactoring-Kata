@@ -27,12 +27,14 @@ func handleQuality(item *Item) {
 				item.Quality = item.Quality + 1
 			}
 		}
-	} else {
-		if item.Quality > 0 && item.Name != "Sulfuras, Hand of Ragnaros" {
-			item.Quality = item.Quality - 1
-		}
+		return
+	}
+
+	if item.Quality > 0 && item.Name != "Sulfuras, Hand of Ragnaros" {
+		item.Quality = item.Quality - 1
 	}
 }
+
 func negativeSellIn(item *Item) {
 	if item.Name == "Aged Brie" && item.Quality < 50 {
 		item.Quality = item.Quality + 1
