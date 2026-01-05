@@ -14,6 +14,7 @@ const (
 
 func UpdateQuality(items []*Item) {
 	for i := 0; i < len(items); i++ {
+		// order is important
 		handleQuality(items[i])
 
 		decreaseSellIn(items[i])
@@ -23,9 +24,11 @@ func UpdateQuality(items []*Item) {
 }
 
 func decreaseSellIn(item *Item) {
-	if item.Name != SulfurasHandOfRagnaros {
-		item.SellIn = item.SellIn - 1
+	if item.Name == SulfurasHandOfRagnaros {
+		return
 	}
+
+	item.SellIn--
 }
 
 func handleQuality(item *Item) {
