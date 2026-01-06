@@ -41,6 +41,9 @@ func handleQuality(item *Item) {
 		if item.SellIn < 11 {
 			item.incrementQualityIfLessThan50()
 		}
+		if item.SellIn < 6 {
+			item.incrementQualityIfLessThan50()
+		}
 		return
 	}
 

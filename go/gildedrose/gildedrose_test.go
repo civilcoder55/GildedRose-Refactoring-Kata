@@ -6,7 +6,7 @@ import (
 	"github.com/emilybache/gildedrose-refactoring-kata/gildedrose"
 )
 
-func Test_Foo(t *testing.T) {
+func Test_UpdateQuality(t *testing.T) {
 	var items = []*gildedrose.Item{
 		{"fixme", 0, 0},
 		// from fixtures
@@ -29,6 +29,7 @@ func Test_Foo(t *testing.T) {
 		{"Backstage passes to a TAFKAL80ETC concert", 5, 40},
 		{"not aged, not backstage, not Sulfuras", -1, 10},
 		{"Backstage passes to a TAFKAL80ETC concert", -1, 0},
+		{"Aged Brie", -1, 0},
 	}
 	expected := []*gildedrose.Item{
 		{"fixme", -1, 0},
@@ -44,9 +45,10 @@ func Test_Foo(t *testing.T) {
 		{"Dummy", 6, 14},
 		{"Omar", 2, 0},
 		{"Omar", 2, 0},
-		{"Backstage passes to a TAFKAL80ETC concert", 4, 42},
+		{"Backstage passes to a TAFKAL80ETC concert", 4, 43},
 		{"not aged, not backstage, not Sulfuras", -2, 8},
 		{"Backstage passes to a TAFKAL80ETC concert", -2, 0},
+		{"Aged Brie", -2, 2},
 	}
 
 	gildedrose.UpdateQuality(items)
