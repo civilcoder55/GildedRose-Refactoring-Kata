@@ -1,86 +1,80 @@
 package gildedrose
 
-type Item struct {
-	Name    string
-	SellIn  int
-	Quality int
+type Updater interface {
+	UpdateQuality()
 }
 
-func (item *Item) incrementQualityIfLessThan50() {
-	if item.Quality < 50 {
-		item.Quality++
+type SulfurasHandOfRagnarosUpdater struct {
+	*Item
+}
+
+func (u *SulfurasHandOfRagnarosUpdater) UpdateQuality() {
+	return
+}
+
+type AgedBrieUpdater struct {
+	*Item
+}
+
+func (u *AgedBrieUpdater) UpdateQuality() {
+	u.Item.incrementQualityIfLessThan50()
+
+	u.Item.SellIn--
+
+	if u.Item.SellIn < 0 {
+		u.Item.incrementQualityIfLessThan50()
 	}
 }
 
-func (item *Item) safeDecrementQuality() { // will not hit below 0
-	if item.Quality > 0 {
-		item.Quality--
+type BackstagePassesUpdater struct {
+	*Item
+}
+
+func (u *BackstagePassesUpdater) UpdateQuality() {
+	u.Item.incrementQualityIfLessThan50()
+	if u.Item.SellIn < 11 {
+		u.Item.incrementQualityIfLessThan50()
+	}
+	if u.Item.SellIn < 6 {
+		u.Item.incrementQualityIfLessThan50()
+	}
+
+	u.Item.SellIn--
+
+	if u.Item.SellIn < 0 {
+		u.Item.Quality = 0
 	}
 }
 
-const (
-	SulfurasHandOfRagnaros = "Sulfuras, Hand of Ragnaros"
-	AgedBrie               = "Aged Brie"
-	BackstagePasses        = "Backstage passes to a TAFKAL80ETC concert"
-)
+type GenralItemUpdater struct {
+	*Item
+}
+
+func (u *GenralItemUpdater) UpdateQuality() {
+	u.Item.safeDecrementQuality()
+
+	u.Item.SellIn--
+
+	if u.Item.SellIn < 0 {
+		u.Item.safeDecrementQuality()
+	}
+}
 
 func UpdateQuality(items []*Item) {
 	for i := 0; i < len(items); i++ {
-		// order is important
-		handleQuality(items[i])
-
-		decreaseSellIn(items[i])
-
-		handleQualityForNegativeSellIn(items[i])
+		itemUpdaterFactory(items[i]).UpdateQuality()
 	}
 }
 
-func handleQuality(item *Item) {
-	if item.Name == BackstagePasses {
-		item.incrementQualityIfLessThan50()
-		if item.SellIn < 11 {
-			item.incrementQualityIfLessThan50()
-		}
-		if item.SellIn < 6 {
-			item.incrementQualityIfLessThan50()
-		}
-		return
-	}
-
-	if item.Name == AgedBrie {
-		item.incrementQualityIfLessThan50()
-		return
-	}
-
-	if item.Name != SulfurasHandOfRagnaros {
-		item.safeDecrementQuality()
-	}
-}
-
-func decreaseSellIn(item *Item) {
-	if item.Name == SulfurasHandOfRagnaros {
-		return
-	}
-
-	item.SellIn--
-}
-
-func handleQualityForNegativeSellIn(item *Item) {
-	if item.SellIn >= 0 {
-		return
-	}
-
-	if item.Name == AgedBrie {
-		item.incrementQualityIfLessThan50()
-		return
-	}
-
-	if item.Name == BackstagePasses {
-		item.Quality = 0
-		return
-	}
-
-	if item.Name != SulfurasHandOfRagnaros {
-		item.safeDecrementQuality()
+func itemUpdaterFactory(item *Item) Updater {
+	switch item.Name {
+	case "Backstage passes to a TAFKAL80ETC concert":
+		return &BackstagePassesUpdater{item}
+	case "Aged Brie":
+		return &AgedBrieUpdater{item}
+	case "Sulfuras, Hand of Ragnaros":
+		return &SulfurasHandOfRagnarosUpdater{item}
+	default:
+		return &GenralItemUpdater{item}
 	}
 }
