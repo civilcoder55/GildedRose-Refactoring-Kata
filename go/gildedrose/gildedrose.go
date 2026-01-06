@@ -1,58 +1,80 @@
 package gildedrose
 
-type Item struct {
-	Name            string
-	SellIn, Quality int
+type Updater interface {
+	UpdateQuality()
+}
+
+type SulfurasHandOfRagnarosUpdater struct {
+	*Item
+}
+
+func (u *SulfurasHandOfRagnarosUpdater) UpdateQuality() {
+	return
+}
+
+type AgedBrieUpdater struct {
+	*Item
+}
+
+func (u *AgedBrieUpdater) UpdateQuality() {
+	u.Item.incrementQualityIfLessThan50()
+
+	u.Item.SellIn--
+
+	if u.Item.SellIn < 0 {
+		u.Item.incrementQualityIfLessThan50()
+	}
+}
+
+type BackstagePassesUpdater struct {
+	*Item
+}
+
+func (u *BackstagePassesUpdater) UpdateQuality() {
+	u.Item.incrementQualityIfLessThan50()
+	if u.Item.SellIn < 11 {
+		u.Item.incrementQualityIfLessThan50()
+	}
+	if u.Item.SellIn < 6 {
+		u.Item.incrementQualityIfLessThan50()
+	}
+
+	u.Item.SellIn--
+
+	if u.Item.SellIn < 0 {
+		u.Item.Quality = 0
+	}
+}
+
+type GenralItemUpdater struct {
+	*Item
+}
+
+func (u *GenralItemUpdater) UpdateQuality() {
+	u.Item.safeDecrementQuality()
+
+	u.Item.SellIn--
+
+	if u.Item.SellIn < 0 {
+		u.Item.safeDecrementQuality()
+	}
 }
 
 func UpdateQuality(items []*Item) {
 	for i := 0; i < len(items); i++ {
-
-		if items[i].Name != "Aged Brie" && items[i].Name != "Backstage passes to a TAFKAL80ETC concert" {
-			if items[i].Quality > 0 {
-				if items[i].Name != "Sulfuras, Hand of Ragnaros" {
-					items[i].Quality = items[i].Quality - 1
-				}
-			}
-		} else {
-			if items[i].Quality < 50 {
-				items[i].Quality = items[i].Quality + 1
-				if items[i].Name == "Backstage passes to a TAFKAL80ETC concert" {
-					if items[i].SellIn < 11 {
-						if items[i].Quality < 50 {
-							items[i].Quality = items[i].Quality + 1
-						}
-					}
-					if items[i].SellIn < 6 {
-						if items[i].Quality < 50 {
-							items[i].Quality = items[i].Quality + 1
-						}
-					}
-				}
-			}
-		}
-
-		if items[i].Name != "Sulfuras, Hand of Ragnaros" {
-			items[i].SellIn = items[i].SellIn - 1
-		}
-
-		if items[i].SellIn < 0 {
-			if items[i].Name != "Aged Brie" {
-				if items[i].Name != "Backstage passes to a TAFKAL80ETC concert" {
-					if items[i].Quality > 0 {
-						if items[i].Name != "Sulfuras, Hand of Ragnaros" {
-							items[i].Quality = items[i].Quality - 1
-						}
-					}
-				} else {
-					items[i].Quality = items[i].Quality - items[i].Quality
-				}
-			} else {
-				if items[i].Quality < 50 {
-					items[i].Quality = items[i].Quality + 1
-				}
-			}
-		}
+		itemUpdaterFactory(items[i]).UpdateQuality()
 	}
+}
 
+func itemUpdaterFactory(item *Item) Updater {
+	switch item.Name {
+	case "Backstage passes to a TAFKAL80ETC concert":
+		return &BackstagePassesUpdater{item}
+	case "Aged Brie":
+		return &AgedBrieUpdater{item}
+	case "Sulfuras, Hand of Ragnaros":
+		return &SulfurasHandOfRagnarosUpdater{item}
+	default:
+		return &GenralItemUpdater{item}
+	}
 }
